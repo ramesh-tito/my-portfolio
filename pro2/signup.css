@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+background-image: url(image/fightclub.png);
+display: block;
+}
+
+h1{
+  color: transparent;
+  font-family:Cristmas Blood;
+  font-size: 53px;
+ text-shadow: 2px -2px 2px #0d0b06;
+ margin-left: 20px;
+  
+}
+
+.welcome {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h2{
+  color: transparent;
+  display: flex; 
+  padding: 10px 620px;
+  font-family:Cristmas Blood;
+  font-size: 80px;
+ text-shadow: 3px 3px 3px #0d0b06;
+  
+}
+form {
+    background: transparent;
+    padding: 35px;
+    width: 320px;
+    margin: 20px auto;
+    border-radius: 20px;
+    box-shadow: 7px 0 25px  black;
+    color:transparent;
+    display:absolute;
+    text-shadow: 3px 3px 3px #0d0b06;
+}
+form label {
+    color:black;
+    font-size: 16px;
+    text-shadow: 3px 3px 5px #0d0b06;
+    font-weight: bold;
+    
+}
+form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #b00303;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor:text;
+}
+form input:hover{
+    background-color:black;
+    font-weight: bolderra93;
+}
+
+form button {
+    background: transparent;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+form button:hover {
+    background: #19181a;
+    font-weight: bold;
+}
+form p{
+  padding: 15px;
+  position: relative;
+  text-align: center;
+  margin:2px auto;
+  
+}
+form a{
+  text-decoration: none;
+  color: rgb(7, 7, 7);
+  padding: 11px;
+  display: block;
+  text-align: center;
+  margin: auto auto;
+  
+  
+}
+
+form a:hover{
+  color: whitesmoke;
+  font-weight: bold;
+}

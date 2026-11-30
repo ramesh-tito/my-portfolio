@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <canvas id="paintCanvas"></canvas>
+    <div id="loader">
+    <h1>RAMESH<span>.</span></h1>
+    <div class="loader-line"></div>
+</div>
+
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">PORTFOLIO.</h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            
+
+            <h1>Hi, This is <span>Ramesh</span></h1>
+
+            <h2>
+                  <span id="typing-text"></span>
+            </h2>
+
+            <p>
+                Frontend Developer | Full Stack Developer |
+                Software Developer
+            </p>
+
+            <a href="#contact" class="btn">HIRE ME</a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="img/Designer.png" alt="My Profile">
+
+        </div>
+
+    </section>
+
+
+    <section class="about" id="about">
+
+
+<div class="about-heading">
+    <p>GET TO KNOW ME</p>
+    <h2>About <span>Me.</span></h2>
+</div>
+
+<div class="about-container">
+
+    <div class="about-image">
+        <img src="img/Designer-1.png" alt="My Profile">
+    </div>
+
+    <div class="about-content">
+
+        <h3>I'm an Aspiring Developer</h3>
+
+        <p>
+            I'm passionate about technology and software development.
+            I enjoy creating modern websites and exploring new technologies.
+            My goal is to become a skilled software developer and build
+            innovative digital experiences.
+        </p>
+
+        <div class="about-details">
+
+            <div>
+                <span>Name:</span>
+                <p>Ramesh</p>
+            </div>
+
+            <div>
+                <span>Role:</span>
+                <p>Software Developer</p>
+            </div>
+
+            <div>
+                <span>Specialization:</span>
+                <p>Frontend & Full Stack Development</p>
+            </div>
+
+            <div>
+                <span>Status:</span>
+                <p>Open to Opportunities</p>
+            </div>
+
+        </div>
+
+        <a href="#contact" class="btn">LET'S CONNECT</a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+
+<section class="skills" id="skills">
+
+    <div class="skills-heading">
+        <p>MY EXPERTISE</p>
+        <h2>Technical <span>Skills.</span></h2>
+        <p class="skills-subtitle">
+            Technologies and tools I'm learning and working with.
+        </p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <h3>HTML5</h3>
+            <div class="skill-icon">🌐</div>
+            <p>Web Structure</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="85%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>CSS3</h3>
+            <div class="skill-icon">🎨</div>
+            <p>Web Styling</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="75%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <div class="skill-icon">⚡</div>
+            <p>Web Interactions</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="60%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>React</h3>
+            <div class="skill-icon">⚛️</div>
+            <p>Frontend Library</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="40%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>Node.js</h3>
+            <div class="skill-icon">🟢</div>
+            <p>Backend Development</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="30%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>Git & GitHub</h3>
+            <div class="skill-icon">💻</div>
+            <p>Version Control</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="55%"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PROJECTS SECTION -->
+<section class="projects" id="projects">
+
+    <div class="section-title">
+        <p>RECENT WORKS</p>
+        <h2>My <span>Projects</span></h2>R
+    </div>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <div class="project-number">01</div>
+            <h3>Library Management System</h3>
+            <p>A Java-based library management system to manage books, members, book issues, returns and overdue fines.</p>
+            <div class="project-tech">Java 21 • OOP • File I/O • Streams</div>
+            <a href="https://github.com/ramesh-tito/library-management-system"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link">View on GitHub ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">02</div>
+            <h3>STORYTELLER</h3>R
+            <p>A modern authentication interface with login and registration pages.</p>
+            <a href="./pro2/scence.html" target="_blank" class="live-btn">LIVE DEMO</a>
+            <div class="image-overlay">
+            <span>STORYTELLER PROJECT</span>
+        </div>
+            <img src="img/S1.png" alt="STORYTELLER Login Page" class="project-preview">
+            <div class="project-tech">HTML • CSS • JavaScript</div>
+            <a href="#" class="project-link">View Project ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">03</div>
+            <h3>Personal Portfolio</h3>
+            <p>A professional portfolio website showcasing my skills and projects.</p>
+            <div class="project-tech">HTML • CSS • JavaScript</div>
+            <a href="#" class="project-link">View Project ↗</a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <p>GET IN TOUCH</p>
+        <h2>Contact <span>Me</span></h2>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>Let's Work Together</h3>
+            <p>
+                Have a project or job opportunity?
+                Feel free to contact me.
+            </p>
+
+            <div class="contact-detail">
+                <span>✉</span>
+                <p>rdeviga0@gmail.com</p>
+            </div>
+
+            <div class="contact-detail">
+                <span>📍</span>
+                <p>Tamil Nadu, India</p>
+            </div>
+        </div>
+
+       <form class="contact-form" id="contact-form">
+
+    <input type="text" name="name"
+    placeholder="Your Name" required>
+
+    <input type="email" name="email"
+    placeholder="Your Email" required>
+
+    <input type="text" name="title"
+    placeholder="Subject" required>
+
+    <textarea name="message"
+    placeholder="Your Message" rows="6" required></textarea>
+
+    <button type="submit" id="send-btn">
+        Send Message ↗
+    </button>
+
+    <p id="form-status"></p>
+
+</form>
+
+    </div>
+</section>
+
+
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+
+    <h2>PORTFOLIO<span>.</span></h2>
+
+    <p>Building Ideas Into Reality.</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-social">
+        <a href="https://www.linkedin.com/in/ramesh-a-501300256/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/ramesh-tito" target="_blank">GitHub</a>
+        <a href="mailto:rdeviga0@gmail.com">Email</a>
+    </div>
+
+    <div class="footer-line"></div>
+
+    <p class="copyright">
+        © 2026 Ramesh. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
