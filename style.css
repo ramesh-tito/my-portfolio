@@ -55,6 +55,7 @@ body {
 .hero {
     min-height: 85vh;
     padding: 60px 10%;
+    
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -940,4 +941,44 @@ button:hover,
 
 .project-card:hover .project-preview {
     transform: scale(1.15);
+}
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    min-height: auto;
+    padding: 110px 6% 50px; /* top space = nav-ku idam */
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+}
+
+
+
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    min-height: auto;
+    padding: 110px 6% 50px; /* top space = nav-ku idam */
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 48px);
+  }
 }
