@@ -34,6 +34,20 @@ function createSmoke(x, y) {
 
 window.addEventListener("pointermove", (e) => {
     createSmoke(e.clientX, e.clientY);
+    
+ hero.addEventListener("dblclick", function () {
+    hero.classList.add("exit-effect");
+
+    setTimeout(() => {
+        document.getElementById("about").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        hero.classList.remove("exit-effect");
+        cv.style.transform = "";
+        cv.style.opacity = "";
+    }, 850);
+});
 });
 
 function animateSmoke() {

@@ -12,6 +12,37 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+     #ascii-canvas {
+    transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    #home.exit-effect #ascii-canvas {
+    transform: scale(0.2);
+    opacity: 0;
+    }
+    <!-- ASCII portrait as hero background -->
+    
+    <style>
+
+        #ascii-canvas {
+    transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    #home.exit-effect #ascii-canvas {
+    transform: scale(0.2);
+    opacity: 0;
+    }
+        #home { position: relative; overflow: hidden; }
+        #ascii-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.45;          /* lower = text more readable */
+            pointer-events: none;
+        }
+        #home .hero-content { position: relative; z-index: 2; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    </style>
 
 </head>
 
@@ -40,9 +71,9 @@
 
     <section class="hero" id="home">
 
-        <div class="hero-content">
+        <canvas id="ascii-canvas"></canvas>
 
-            
+        <div class="hero-content">
 
             <h1>Hi, This is <span>Ramesh</span></h1>
 
@@ -59,11 +90,8 @@
 
         </div>
 
-        <div class="hero-image">
-
-            <img src="img/Designer.png" alt="My Profile">
-
-        </div>
+        <!-- hidden source image for the ASCII background -->
+        <img id="ascii-src" src="img/Designer.png" alt="My Profile" style="display:none;">
 
     </section>
 
@@ -333,6 +361,206 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <script src="script.js"></script>
+
+    <!-- ASCII PORTRAIT EFFECT (hero background) -->
+   ```html
+<!-- ASCII PORTRAIT EFFECT -->
+<script>
+(function () {
+    const hero = document.getElementById("home");
+    const img = document.getElementById("ascii-src");
+    const cv = document.getElementById("ascii-canvas");
+    const ctx = cv.getContext("2d");
+
+    const RAMP = "****";
+    const RADIUS = 100;
+
+    let cells = [];
+    let mouse = { x: -9999, y: -9999 };
+    let cellW = 1;
+    let start = 0;
+
+    function build() {
+        if (!img.naturalWidth || !hero.clientWidth) return;
+
+        const W = hero.clientWidth;
+        const H = hero.clientHeight;
+
+        const COLS = W < 600 ? 100 : 200;
+        cellW = W / COLS;
+
+        const cellH = cellW * 1.8;
+        const rows = Math.ceil(H / cellH);
+
+        // FULL IMAGE FIT - NO FACE CROPPING
+        const scale = Math.max(
+        W / img.naturalWidth,
+        H / img.naturalHeight
+        ) * 0.5;
+
+        const iw = img.naturalWidth * scale;
+        const ih = img.naturalHeight * scale;
+
+        const dx = (W - iw) / 2;
+        const dy = (H - ih) / 2;
+
+        const tempCanvas = document.createElement("canvas");
+        tempCanvas.width = COLS;
+        tempCanvas.height = rows;
+
+        const tempCtx = tempCanvas.getContext("2d");
+
+        tempCtx.drawImage(
+            img,
+            dx / cellW,
+            dy / cellH,
+            iw / cellW,
+            ih / cellH
+        );
+
+        const imageData = tempCtx.getImageData(
+            0, 0, COLS, rows
+        ).data;
+
+        const dpr = window.devicePixelRatio || 1;
+
+        cv.width = W * dpr;
+        cv.height = H * dpr;
+        cv.style.width = W + "px";
+        cv.style.height = H + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.font = (cellH * 0.95) + "px monospace";
+        ctx.textBaseline = "top";
+
+        cells = [];
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < COLS; c++) {
+
+                const i = (r * COLS + c) * 4;
+
+                const R = imageData[i];
+                const G = imageData[i + 1];
+                const B = imageData[i + 2];
+                const A = imageData[i + 3];
+
+                const lum = (
+                    0.299 * R +
+                    0.587 * G +
+                    0.114 * B
+                ) / 255;
+
+                if (A < 30 || lum < 0.025) continue;
+
+                const brightness = Math.min(1, lum * 1.5);
+
+                const gold = R;
+                const green = G;
+                const blue = B;
+                col: `rgb(${gold},${green},${blue})`,
+
+                cells.push({
+                    tx: c * cellW,
+                    ty: r * cellH,
+                    lum: brightness,
+
+                    ch: RAMP[
+                        Math.floor(brightness * (RAMP.length - 1))
+                    ],
+
+                    col: `rgb(${gold},${green},${blue})`,
+
+                    x: c * cellW,
+                    y: r * cellH,
+
+                    delay: Math.random() * 500
+                });
+            }
+        }
+
+        start = performance.now();
+    }
+
+    function frame(now) {
+        requestAnimationFrame(frame);
+
+        if (!cells.length) return;
+
+        const rect = cv.getBoundingClientRect();
+
+        const mx = mouse.x - rect.left;
+        const my = mouse.y - rect.top;
+
+        ctx.clearRect(0, 0, hero.clientWidth, hero.clientHeight);
+
+        const t = now - start;
+
+        for (const k of cells) {
+
+            let gx = k.tx;
+            let gy = k.ty;
+            let ch = k.ch;
+
+            const dx = k.tx - mx;
+            const dy = k.ty - my;
+
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < RADIUS) {
+                const f = Math.pow(1 - dist / RADIUS, 2);
+
+                gx += (dx / (dist || 1)) * f * cellW * 7;
+                gy += (dy / (dist || 1)) * f * cellW * 7;
+
+                if (Math.random() < f * 0.6) {
+                    ch = RAMP[
+                        Math.floor(Math.random() * RAMP.length)
+                    ];
+                }
+            }
+
+            if (t > k.delay) {
+                k.x += (gx - k.x) * 0.12;
+                k.y += (gy - k.y) * 0.12;
+            }
+
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = k.col;
+            ctx.fillText(ch, k.x, k.y);
+        }
+
+        ctx.globalAlpha = 1;
+    }
+
+    window.addEventListener("pointermove", function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    });
+
+    let resizeTimer;
+
+    window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(build, 250);
+    });
+
+    img.onload = build;
+
+    if (img.complete && img.naturalWidth) {
+        build();
+    }
+    hero.addEventListener("dblclick", function () {
+    document.getElementById("about").scrollIntoView({
+        behavior: "smooth"
+    });
+   });
+
+    requestAnimationFrame(frame);
+
+})();
+</script>
+
 
 </body>
 
